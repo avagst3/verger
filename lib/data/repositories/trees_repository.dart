@@ -9,6 +9,11 @@ class TreesRepository {
     await _db.treesDao.deleteTrees(tree.id);
   }
 
+  Future<int> getTreeNumbers(int orchardId) async {
+    final treeList = await _db.treesDao.getTreesInOrchard(orchardId);
+    return treeList.length;
+  }
+
   Stream<Map<String, List<FruitedTree>>> watchTree(int orchardId) {
     return _db.treesDao.watchGroupedTrees(orchardId);
   }
@@ -23,6 +28,12 @@ class TreesRepository {
 
   Stream<List<CommentData>> watchTreeComment(int treeId) =>
       _db.commentDao.watchComment(treeId);
+
+  Stream<List<Tree>> watchTreesFromFruit(int fruitId) =>
+      _db.treesDao.watchTrees(fruitId);
+
+  Stream<List<OrchardData>> watchOrchardFromFruit(int fruitId) =>
+      _db.treesDao.getOrchardsWithFruit(fruitId);
 
   Future<void> addComment(int treeId, String data) async {
     await _db.commentDao.createComment(

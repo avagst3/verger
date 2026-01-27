@@ -67,6 +67,28 @@ class TreesDao extends DatabaseAccessor<AppDatabase> with _$TreesDaoMixin {
     });
   }
 
+  // Inside your AppDatabase or Dao
+  Stream<List<OrchardData>> getOrchardsWithFruit(int targetFruitId) {
+    final query = select(orchard).join([
+      innerJoin(trees, trees.orchardId.equalsExp(orchard.id)),
+    ])..where(trees.fruitId.equals(targetFruitId));
+
+    return query.watch().map((orchards) {
+      final orch = orchards
+          .map((or) {
+            return or.readTable(orchard);
+          })
+          .toSet()
+          .toList();
+      return orch;
+    });
+  }
+
+  Stream<List<Tree>> watchTrees(int fruitId) {
+    final query = select(trees)..where((tree) => tree.fruitId.equals(fruitId));
+    return query.watch();
+  }
+
   int _naturalCompare(String a, String b) {
     final aNum = int.tryParse(a);
     final bNum = int.tryParse(b);

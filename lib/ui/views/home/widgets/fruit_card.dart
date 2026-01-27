@@ -21,7 +21,6 @@ class FruitCard extends StatelessWidget {
         children: [
           Padding(
             padding: EdgeInsetsGeometry.all(8),
-
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               spacing: 16,
@@ -41,8 +40,16 @@ class FruitCard extends StatelessWidget {
                     Column(
                       spacing: 8,
                       crossAxisAlignment: CrossAxisAlignment.start,
+
                       children: [
-                        Text(fruit.name, style: labelStyle),
+                        SizedBox(
+                          width: 130,
+                          child: Text(
+                            fruit.name,
+                            style: labelStyle,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                         Row(
                           spacing: 4,
                           children: [

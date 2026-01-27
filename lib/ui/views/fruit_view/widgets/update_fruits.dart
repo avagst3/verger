@@ -123,7 +123,7 @@ class _UpdateFruitFormState extends State<UpdateFruitForm> {
                     decoration: dropdownDecoration,
                     items: fruitsType,
                     futureRequest: _filterFruitRequest,
-                    maxlines: 5,
+                    maxlines: 1,
                     initialItem: _selectedFruit,
                     hintText: "Sélectionner",
                     onChanged: (value) {
@@ -149,7 +149,36 @@ class _UpdateFruitFormState extends State<UpdateFruitForm> {
                     maxLines: 5,
                     minLines: 4,
                     controller: _descController,
-                    decoration: fieldStyle("Description"),
+                    keyboardType: TextInputType.multiline,
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 8,
+                      ),
+                      filled: true,
+                      fillColor: Color(0xFFE2E2E2),
+                      hintText: "Desciption",
+                      hintStyle: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF929292),
+                      ),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide.none,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Color(0xFFAFAFAF)),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color: Color(0xFF3F7D58),
+                          width: 2,
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
                     validator: (v) => v!.isEmpty ? "Required" : null,
                   ),
                 ),

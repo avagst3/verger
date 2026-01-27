@@ -90,6 +90,7 @@ class _UpdateTreeForm extends State<UpdateTreeForm> {
       _existingFruits = fruits
           .map((e) => SkeletonFruits(name: e.name, id: e.id))
           .toList();
+      _existingFruits.sort((a, b) => a.name.compareTo(b.name));
     });
   }
 
@@ -128,6 +129,7 @@ class _UpdateTreeForm extends State<UpdateTreeForm> {
     if (newFruitId != null) {
       await _refreshFruitList();
       final newFruit = _existingFruits.firstWhere((f) => f.id == newFruitId);
+      _existingFruits.sort((a, b) => a.name.compareTo(b.name));
       setState(() => _selectedFruit = newFruit);
     }
   }
@@ -298,10 +300,12 @@ class _UpdateTreeForm extends State<UpdateTreeForm> {
                       spacing: 16,
                       children: [
                         Expanded(
+                          flex: 5,
                           child: CustomDropdown<SkeletonFruits>.searchRequest(
                             decoration: dropdownDecoration,
                             initialItem: _selectedFruit,
                             items: _existingFruits,
+                            maxlines: 1,
                             futureRequest: _filterFruitRequest,
                             hintText: "Sélectionner",
                             onChanged: (value) {
@@ -321,17 +325,18 @@ class _UpdateTreeForm extends State<UpdateTreeForm> {
                           ),
                         ),
                         Expanded(
-                          child: FilledButton(
+                          child: IconButton(
                             onPressed: () => _navigateAndAddFruit(),
-                            style: FilledButton.styleFrom(
+                            style: IconButton.styleFrom(
                               backgroundColor: orange,
-                            ),
-                            child: Text(
-                              "Nouvelle fiche",
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadiusGeometry.circular(12),
                               ),
+                            ),
+                            icon: Icon(
+                              Icons.add_rounded,
+                              color: Colors.white,
+                              size: 36,
                             ),
                           ),
                         ),

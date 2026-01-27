@@ -72,6 +72,7 @@ class _AddTreeState extends State<AddTree> {
       _existingFruits = fruits.map((e) {
         return SkeletonFruits(name: e.name, id: e.id);
       }).toList();
+      _existingFruits.sort((a, b) => a.name.compareTo(b.name));
     });
   }
 
@@ -96,6 +97,7 @@ class _AddTreeState extends State<AddTree> {
     if (newFruitId != null) {
       await _refreshFruitList();
       final newFruit = _existingFruits.firstWhere((f) => f.id == newFruitId);
+      _existingFruits.sort((a, b) => a.name.compareTo(b.name));
       setState(() {
         _selectedFruit = newFruit;
       });
@@ -300,10 +302,11 @@ class _AddTreeState extends State<AddTree> {
                       spacing: 16,
                       children: [
                         Expanded(
+                          flex: 5,
                           child: CustomDropdown<SkeletonFruits>.searchRequest(
                             decoration: dropdownDecoration,
                             items: _existingFruits,
-                            maxlines: 3,
+                            maxlines: 1,
                             overlayHeight: 200,
                             futureRequest: _filterFruitRequest,
                             hintText: "Sélectionner",
@@ -324,17 +327,18 @@ class _AddTreeState extends State<AddTree> {
                           ),
                         ),
                         Expanded(
-                          child: FilledButton(
+                          child: IconButton(
                             onPressed: () => _navigateAndAddFruit(),
-                            style: FilledButton.styleFrom(
+                            style: IconButton.styleFrom(
                               backgroundColor: orange,
-                            ),
-                            child: Text(
-                              "Nouvelle fiche",
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadiusGeometry.circular(12),
                               ),
+                            ),
+                            icon: Icon(
+                              Icons.add_rounded,
+                              color: Colors.white,
+                              size: 36,
                             ),
                           ),
                         ),

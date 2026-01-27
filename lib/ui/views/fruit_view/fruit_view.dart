@@ -4,9 +4,11 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import 'package:verger/data/db_service.dart';
 import 'package:verger/data/repositories/fruits_repository.dart';
+import 'package:verger/data/repositories/trees_repository.dart';
 import 'package:verger/ui/helpers/build_illustration.dart';
 import 'package:verger/ui/views/fruit_view/widgets/update_fruits.dart';
 import 'package:verger/ui/views/fruited_tree_view/widgets/labeled_text.dart';
+import 'package:verger/ui/views/orchard_view/orchard_view.dart';
 import 'package:verger/ui/widgets/verger_app_bar.dart';
 
 class FruitView extends StatelessWidget {
@@ -15,6 +17,10 @@ class FruitView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     FruitsRepository _fruitRepo = Provider.of<FruitsRepository>(
+      context,
+      listen: false,
+    );
+    TreesRepository _treesRepo = Provider.of<TreesRepository>(
       context,
       listen: false,
     );
@@ -62,7 +68,7 @@ class FruitView extends StatelessWidget {
                 Flexible(
                   flex: 8,
                   child: Column(
-                    spacing: 32,
+                    spacing: 20,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
@@ -133,6 +139,72 @@ class FruitView extends StatelessWidget {
                           fruit.description,
                           maxLines: 4,
                           overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      LabeledText(
+                        label: "Vergers avec ce fruit",
+                        child: SizedBox(
+                          height: 150,
+                          child: StreamBuilder<List<OrchardData>>(
+                            stream: _treesRepo.watchOrchardFromFruit(fruit.id),
+                            builder: (context, snapshot) {
+                              if (snapshot.connectionState ==
+                                  ConnectionState.waiting) {
+                                return const Center(
+                                  child: CircularProgressIndicator(),
+                                );
+                              }
+                              if (snapshot.hasError) {
+                                return Center(
+                                  child: Text("Erreur: ${snapshot.error}"),
+                                );
+                              }
+                              final orchards = snapshot.data ?? [];
+                              if (orchards.isEmpty) {
+                                return const Center(
+                                  child: Padding(
+                                    padding: EdgeInsets.all(20.0),
+                                    child: Text(
+                                      "Aucun commentaire pour cet arbre.",
+                                    ),
+                                  ),
+                                );
+                              }
+
+                              return Scrollbar(
+                                child: ListView.separated(
+                                  shrinkWrap: true,
+                                  itemCount: orchards.length,
+                                  separatorBuilder: (context, index) =>
+                                      const Divider(),
+                                  itemBuilder: (context, index) {
+                                    final orchard = orchards[index];
+                                    return ListTile(
+                                      title: Text(orchard.name),
+                                      trailing: IconButton(
+                                        icon: Icon(
+                                          Icons.arrow_right,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.primary,
+                                        ),
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) => OrchardView(
+                                                initialData: orchard,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ],

@@ -90,7 +90,7 @@ class _FruitsListState extends State<FruitsList> {
                           final name = o.name.toLowerCase();
                           return name.contains(_searchQuery);
                         }).toList();
-
+                  filteredFruits.sort((a, b) => a.type.compareTo(b.type));
                   // 5. No Search Results State
                   if (filteredFruits.isEmpty) {
                     return const Center(child: Text("Aucun résultat trouvé"));
