@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:verger/blocs/authentication/authentication_bloc.dart';
 import 'package:verger/data/db_service.dart';
 import 'package:verger/data/repositories/orchard_repository.dart';
 import 'package:verger/ui/theme/const.dart';
@@ -35,7 +36,19 @@ class _OrchardListState extends State<OrchardList> {
     final orchardRepo = Provider.of<OrchardRepository>(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text("Mes vergers", style: titleStyle(context))),
+      appBar: AppBar(
+        title: Text("Mes vergers", style: titleStyle(context)),
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.read<AuthenticationBloc>().add(
+                AuthenticationSignOutEvent(),
+              );
+            },
+            icon: Icon(Icons.logout, color: Color(0xFF3F7D58)),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(8),
         child: Column(

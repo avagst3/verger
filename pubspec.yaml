@@ -26,6 +26,12 @@ dependencies:
   material_symbols_icons: ^4.2892.0
   flutter_launcher_icons: ^0.14.4
   flutter_native_splash: ^2.4.7
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.8
+  bloc: ^9.2.0
+  get_it: ^9.2.0
+  flutter_secure_storage: ^10.0.0
+  json_annotation: ^4.9.0
 
 dev_dependencies:
   flutter_test:
