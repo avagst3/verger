@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:verger/ui/theme/theme.dart';
+import 'package:verger/ui/views/debug_view.dart';
 import 'package:verger/ui/views/home/home.dart';
 
 class MainApp extends StatelessWidget {
@@ -22,7 +23,7 @@ class MainApp extends StatelessWidget {
         ],
         // If you want the whole app to default to French:
         locale: const Locale('fr', 'FR'),
-        home: Home(),
+        home: DebugView(),
         debugShowCheckedModeBanner: false,
       ),
     );
