@@ -21,6 +21,7 @@ ThemeData themeData = ThemeData(
   filledButtonTheme: FilledButtonThemeData(
     style: FilledButton.styleFrom(
       backgroundColor: Color(0xFF3F7D58),
+      padding: EdgeInsets.symmetric(vertical: 10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(12),
       ),
@@ -28,9 +29,10 @@ ThemeData themeData = ThemeData(
   ),
   outlinedButtonTheme: OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
-      side: BorderSide(color: Color(0xFF3F7D58)),
+      side: BorderSide(color: Color(0xFF3F7D58), width: 2),
+      padding: EdgeInsets.symmetric(vertical: 10),
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Color(0xFF3F7D58)),
+        side: BorderSide(color: Color(0xFF3F7D58), width: 2),
         borderRadius: BorderRadiusGeometry.circular(12),
       ),
     ),

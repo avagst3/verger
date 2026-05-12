@@ -91,7 +91,7 @@ class OrchardCard extends StatelessWidget {
           top: 82,
           child: Container(
             decoration: BoxDecoration(
-              color: Color(0x98FAFAFA),
+              color: Color(0x97FAFAFA),
               borderRadius: BorderRadius.only(topLeft: Radius.circular(12)),
             ),
             padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),

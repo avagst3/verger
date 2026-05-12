@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:verger/ui/helpers/screen.dart';
 import 'package:verger/ui/theme/theme.dart';
-import 'package:verger/ui/views/debug_view.dart';
-import 'package:verger/ui/views/home/home.dart';
+import 'package:verger/ui/views/landing/landing.dart';
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    Screen().adaptDeviceScreenSize(context);
     return SafeArea(
       child: MaterialApp(
         theme: themeData,
@@ -23,7 +24,7 @@ class MainApp extends StatelessWidget {
         ],
         // If you want the whole app to default to French:
         locale: const Locale('fr', 'FR'),
-        home: DebugView(),
+        home: Landing(),
         debugShowCheckedModeBanner: false,
       ),
     );

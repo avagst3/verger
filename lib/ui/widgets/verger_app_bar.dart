@@ -30,7 +30,7 @@ class VergerAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: onLeadingPressed ?? () => Navigator.pop(context),
               icon: Icon(
                 Icons.arrow_back_rounded,
-                color: Theme.of(context).colorScheme.secondary,
+                color: Theme.of(context).colorScheme.onPrimary,
                 size: 40,
               ),
             )

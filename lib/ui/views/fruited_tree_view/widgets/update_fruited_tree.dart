@@ -9,7 +9,7 @@ import 'package:verger/ui/theme/const.dart';
 import 'package:verger/ui/views/add_fruit/add_fruit_form.dart';
 import 'package:verger/ui/views/add_tree/converters.dart';
 import 'package:verger/ui/views/add_tree/methods.dart';
-import 'package:verger/ui/widgets/labeled_field.dart';
+import 'package:verger/ui/widgets/display/labeled_field.dart';
 import 'package:verger/ui/widgets/verger_app_bar.dart';
 
 class UpdateTreeForm extends StatefulWidget {

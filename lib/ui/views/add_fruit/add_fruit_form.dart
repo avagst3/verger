@@ -6,7 +6,7 @@ import 'package:verger/core/fruits_types.dart';
 import 'package:verger/data/repositories/fruits_repository.dart';
 import 'package:verger/ui/theme/const.dart';
 import 'package:verger/ui/views/add_orchard/widgets/image_input.dart';
-import 'package:verger/ui/widgets/labeled_field.dart';
+import 'package:verger/ui/widgets/display/labeled_field.dart';
 
 class AddFruitForm extends StatefulWidget {
   @override

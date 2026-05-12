@@ -35,7 +35,44 @@ InputDecoration fieldStyle(String hintText) {
   );
 }
 
+InputDecoration passwordFieldStyle(
+  String hintText,
+  void Function()? onPressed,
+  bool obscureText,
+) {
+  return InputDecoration(
+    contentPadding: EdgeInsets.symmetric(horizontal: 12),
+    filled: true,
+    fillColor: Color(0xFFE2E2E2),
+    hintText: hintText,
+    hintStyle: TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      color: Color(0xFF929292),
+    ),
+    border: OutlineInputBorder(
+      borderSide: BorderSide.none,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Color(0xFFAFAFAF)),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Color(0xFF3F7D58), width: 2),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    suffixIcon: IconButton(
+      onPressed: onPressed,
+      icon: Icon(
+        obscureText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+      ),
+    ),
+  );
+}
+
 Color orange = Color(0xFFEF9651);
+Color stroke = Color(0xFFAFAFAF);
 CustomDropdownDecoration dropdownDecoration = CustomDropdownDecoration(
   expandedFillColor: Color(0xFFE2E2E2),
 

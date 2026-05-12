@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:verger/data/repositories/trees_repository.dart';
 import 'package:verger/ui/theme/const.dart';
-import 'package:verger/ui/widgets/labeled_field.dart';
+import 'package:verger/ui/widgets/display/labeled_field.dart';
 
 class AddCommentDialog extends StatelessWidget {
   const AddCommentDialog({super.key, required this.treeId});
