@@ -3,15 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:verger/ui/theme/font_theme.dart';
 import 'package:verger/ui/views/login/login.dart';
-import 'package:verger/ui/views/landing/widgets/landing_header.dart';
 
-import 'package:auto_size_text/auto_size_text.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:verger/ui/helpers/screen.dart';
-import 'package:verger/ui/theme/font_theme.dart';
-import 'package:verger/ui/views/login/login.dart';
-import 'package:verger/ui/views/landing/widgets/landing_header.dart';
+import 'package:verger/ui/views/signin/sign_in.dart';
 
 class Landing extends StatelessWidget {
   const Landing({super.key});
@@ -75,7 +69,11 @@ class Landing extends StatelessWidget {
                   ),
 
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.of(
+                        context,
+                      ).push(MaterialPageRoute(builder: (context) => SignIn()));
+                    },
                     style: OutlinedButton.styleFrom(
                       minimumSize: Size(
                         Screen.getHorizontalSize(355),

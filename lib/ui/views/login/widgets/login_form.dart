@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:verger/core/regex.dart';
 import 'package:verger/ui/helpers/screen.dart';
-import 'package:verger/ui/widgets/display/labeled_form_field.dart';
-import 'package:verger/ui/widgets/display/labeled_form_password.dart';
+import 'package:verger/ui/widgets/inputs/labeled_form_field.dart';
+import 'package:verger/ui/widgets/inputs/labeled_form_password.dart';
 
 class LoginForm extends StatelessWidget {
   const LoginForm({super.key, required Key formKey}) : _formKey = formKey;
@@ -60,7 +60,7 @@ class LoginForm extends StatelessWidget {
             children: [
               SvgPicture.string(google_svg),
               Text(
-                "Se Loginer avec google",
+                "Se Connecter avec google",
                 style: TextStyle(
                   fontSize: Screen.getFontSize(20),
                   fontWeight: FontWeight.w400,

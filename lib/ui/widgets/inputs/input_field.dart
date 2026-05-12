@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:verger/ui/theme/const.dart';
-import 'package:verger/ui/widgets/display/labeled_field.dart';
+import 'package:verger/ui/widgets/inputs/labeled_field.dart';
 
 class InputField extends StatelessWidget {
   const InputField({

@@ -1,13 +1,17 @@
 import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
+import 'package:verger/ui/helpers/screen.dart';
 
 TextStyle titleStyle(BuildContext context) => TextStyle(
-  fontSize: 32,
+  fontSize: Screen.getFontSize(32),
   color: Theme.of(context).colorScheme.primary,
   fontWeight: FontWeight.w600,
 );
 
-TextStyle labelStyle = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
+TextStyle labelStyle = TextStyle(
+  fontSize: Screen.getFontSize(16),
+  fontWeight: FontWeight.w600,
+);
 
 InputDecoration fieldStyle(String hintText) {
   return InputDecoration(
@@ -41,12 +45,14 @@ InputDecoration passwordFieldStyle(
   bool obscureText,
 ) {
   return InputDecoration(
-    contentPadding: EdgeInsets.symmetric(horizontal: 12),
+    contentPadding: EdgeInsets.symmetric(
+      horizontal: Screen.getVerticalSize(12),
+    ),
     filled: true,
     fillColor: Color(0xFFE2E2E2),
     hintText: hintText,
     hintStyle: TextStyle(
-      fontSize: 12,
+      fontSize: Screen.getFontSize(12),
       fontWeight: FontWeight.w600,
       color: Color(0xFF929292),
     ),
@@ -81,7 +87,7 @@ CustomDropdownDecoration dropdownDecoration = CustomDropdownDecoration(
   closedBorder: Border.all(color: Color(0xFFAFAFAF)),
   searchFieldDecoration: SearchFieldDecoration(fillColor: Color(0xFFBFBFBF)),
   hintStyle: TextStyle(
-    fontSize: 12,
+    fontSize: Screen.getFontSize(12),
     fontWeight: FontWeight.w600,
     color: Color(0xFF929292),
   ),
