@@ -27,7 +27,7 @@ ThemeData themeData = ThemeData(
       onPlaceholder: Color(0xFF6A7B76),
     ),
   ],
-  scaffoldBackgroundColor: Color(0xFFF0CA36),
+  scaffoldBackgroundColor: Color(0xFFEDEDE8),
   floatingActionButtonTheme: FloatingActionButtonThemeData(
     backgroundColor: Color(0xFFF0CA36),
   ),

@@ -94,20 +94,6 @@ flutter:
           weight: 700
           style: italic
 
-        # --- 800: ExtraBold ---
-        - asset: assets/fonts/Roboto_Mono/static/RobotoMono-ExtraBold.ttf
-          weight: 800
-        - asset: assets/fonts/Roboto_Mono/static/RobotoMono-ExtraBoldItalic.ttf
-          weight: 800
-          style: italic
-
-        # --- 900: Black ---
-        - asset: assets/fonts/Roboto_Mono/static/RobotoMono-Black.ttf
-          weight: 900
-        - asset: assets/fonts/Roboto_Mono/static/RobotoMono-BlackItalic.ttf
-          weight: 900
-          style: italic
-
 flutter_native_splash:
   color: "#42a5f5"
   image: assets/images/logo_splash.png
