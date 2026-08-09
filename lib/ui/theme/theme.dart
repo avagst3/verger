@@ -1,40 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:verger/ui/theme/color_extention.dart';
 
 ThemeData themeData = ThemeData(
   fontFamily: 'Roboto mono',
-  primaryColor: Color(0xFF3F7D58),
+  primaryColor: Color(0xFF14A850),
   colorScheme: ColorScheme(
     brightness: Brightness.light,
-    primary: Color(0xFF3F7D58),
-    onPrimary: Color(0xFFF7F7F7),
-    secondary: Color(0xFFEC5228),
-    onSecondary: Color(0xFFF7F7F7),
-    error: Color(0xFFBF3A16),
-    onError: Color(0xFFF7F7F7),
-    surface: Color(0xFFEFEFEF),
+    primary: Color(0xFF14A850),
+    onPrimary: Color(0xFF0A150F),
+    secondary: Color(0xFFF0CA36),
+    secondaryContainer: Color(0xFFE67E22),
+    onSecondary: Color(0xFF0A150F),
+    error: Color(0xFFC75C70),
+    tertiary: Color(0xFFFF80BF),
+    tertiaryContainer: Color(0xFF1ABC9C),
+    onError: Color(0xFF0A150F),
+    surface: Color(0xFFEDEDE8),
     onSurface: Color(0xFF0A150F),
   ),
-  scaffoldBackgroundColor: Color(0xFFEFEFEF),
+  extensions: <ThemeExtension<dynamic>>[
+    VergerColors(
+      info: Color(0xFF45A6C4),
+      success: Color(0xFFA4D17A),
+      warning: Color(0xFFD6B23B),
+      placeholder: Color(0xFFF8F8F6),
+      onPlaceholder: Color(0xFF6A7B76),
+    ),
+  ],
+  scaffoldBackgroundColor: Color(0xFFF0CA36),
   floatingActionButtonTheme: FloatingActionButtonThemeData(
-    backgroundColor: Color(0xFFEF9651),
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      backgroundColor: Color(0xFF3F7D58),
-      padding: EdgeInsets.symmetric(vertical: 10),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(12),
-      ),
-    ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      side: BorderSide(color: Color(0xFF3F7D58), width: 2),
-      padding: EdgeInsets.symmetric(vertical: 10),
-      shape: RoundedRectangleBorder(
-        side: BorderSide(color: Color(0xFF3F7D58), width: 2),
-        borderRadius: BorderRadiusGeometry.circular(12),
-      ),
-    ),
+    backgroundColor: Color(0xFFF0CA36),
   ),
 );
