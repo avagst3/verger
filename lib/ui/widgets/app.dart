@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:verger/ui/theme/theme.dart';
+import 'package:verger/ui/widgets/button/app_button.dart';
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -21,7 +22,43 @@ class MainApp extends StatelessWidget {
         ],
         // If you want the whole app to default to French:
         locale: const Locale('fr', 'FR'),
-        home: Scaffold(),
+        home: Scaffold(
+          body: Column(
+            spacing: 12,
+            children: [
+              AppButton(
+                label: "Button",
+                variant: AppButtonVariant.primary,
+                size: AppButtonSize.lg,
+              ),
+              AppButton(
+                label: "Button",
+                variant: AppButtonVariant.primary,
+                size: AppButtonSize.md,
+              ),
+              AppButton(
+                label: "Button",
+                variant: AppButtonVariant.primary,
+                size: AppButtonSize.sm,
+              ),
+              AppButton(
+                label: "Button",
+                variant: AppButtonVariant.secondary,
+                size: AppButtonSize.lg,
+              ),
+              AppButton(
+                label: "Button",
+                variant: AppButtonVariant.secondary,
+                size: AppButtonSize.md,
+              ),
+              AppButton(
+                label: "Button",
+                variant: AppButtonVariant.secondary,
+                size: AppButtonSize.sm,
+              ),
+            ],
+          ),
+        ),
         debugShowCheckedModeBanner: false,
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class Shadow {
-  Shadow._();
+class AppShadow {
+  AppShadow._();
   static const List<BoxShadow> xs = [
     BoxShadow(
       blurRadius: 0,
