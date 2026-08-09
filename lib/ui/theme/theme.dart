@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 ThemeData themeData = ThemeData(
-  fontFamily: 'Montserrat',
+  fontFamily: 'Roboto mono',
   primaryColor: Color(0xFF3F7D58),
   colorScheme: ColorScheme(
     brightness: Brightness.light,
