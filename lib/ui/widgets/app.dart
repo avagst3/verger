@@ -4,6 +4,8 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:verger/ui/theme/theme.dart';
 import 'package:verger/ui/theme/tokens.dart';
 import 'package:verger/ui/widgets/button/app_button.dart';
+import 'package:verger/ui/widgets/cards/orchard_card.dart';
+import 'package:verger/ui/widgets/inputs/app_text_field.dart';
 import 'package:verger/ui/widgets/inputs/app_text_form_field.dart';
 
 class MainApp extends StatelessWidget {
@@ -118,13 +120,15 @@ class MainApp extends StatelessWidget {
                   Text("H1 text", style: TextStyles.h1),
                   Text("H2 text", style: TextStyles.h2),
                   Text("H3 text", style: TextStyles.h3),
-                  Text("H4 text", style: TextStyles.h4),
                   Text("Buton text", style: TextStyles.button),
+                  Text("H4 text", style: TextStyles.h4),
                   Text("Body text", style: TextStyles.body),
                   AppTextFormField(
                     label: "Text form field",
                     placeholder: "a text form field",
                   ),
+                  OrchardCard(),
+                  AppTextField(placeholder: "A single text field"),
                 ],
               ),
             ),
