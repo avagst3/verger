@@ -74,10 +74,7 @@ class _AppButtonState extends State<AppButton> {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(
-          color: Theme.of(context).colorScheme.onPrimary,
-          width: 2.0,
-        ),
+        border: AppBorders.full,
         boxShadow: _isPressed ? [] : shadow,
       ),
       child: Material(

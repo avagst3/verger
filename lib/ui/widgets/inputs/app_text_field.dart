@@ -71,6 +71,7 @@ class _AppTextFieldState extends State<AppTextField> {
         },
 
         decoration: InputDecoration(
+          isDense: true,
           hintText: widget.placeholder,
           hintStyle: TextStyles.placeholder,
           border: InputBorder.none,
@@ -80,7 +81,7 @@ class _AppTextFieldState extends State<AppTextField> {
           disabledBorder: InputBorder.none,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12.0,
-            vertical: 6.0,
+            vertical: 10.0,
           ),
         ),
       ),

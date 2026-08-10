@@ -83,6 +83,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
             },
 
             decoration: InputDecoration(
+              isDense: true,
               hintText: widget.placeholder,
               hintStyle: TextStyles.placeholder,
               border: InputBorder.none,

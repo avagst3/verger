@@ -33,27 +33,33 @@ class TextStyles {
   static const TextStyle logo = TextStyle(
     fontSize: 36,
     fontFamily: 'Rubik mono one',
+    color: Color(0xFF0A150F),
   );
   static const TextStyle h1 = TextStyle(
     fontSize: 32,
     fontFamily: 'Rubik mono one',
+    color: Color(0xFF0A150F),
   );
   static const TextStyle h2 = TextStyle(
     fontSize: 24,
     fontFamily: 'Rubik mono one',
+    color: Color(0xFF0A150F),
   );
   static const TextStyle h3 = TextStyle(
     fontSize: 16,
     fontFamily: 'Rubik mono one',
+    color: Color(0xFF0A150F),
   );
   static const TextStyle h4 = TextStyle(fontSize: 16);
   static const TextStyle body = TextStyle(
     fontSize: 12,
     fontWeight: FontWeight.w400,
+    color: Color(0xFF0A150F),
   );
   static const TextStyle button = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w500,
+    color: Color(0xFF0A150F),
   );
   static const TextStyle placeholder = TextStyle(
     fontSize: 12,
@@ -61,3 +67,12 @@ class TextStyles {
     color: Color(0xFF6A7B76),
   );
 }
+
+class AppBorders {
+  AppBorders._();
+
+  static BoxBorder full = Border.all(width: 2, color: Color(0xFF0A150F));
+  static BorderSide side = BorderSide(width: 2, color: Color(0xFF0A150F));
+}
+
+class AppRadiusFull {}

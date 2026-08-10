@@ -15,16 +15,12 @@ class OrchardCard extends StatelessWidget {
       clipBehavior: Clip.antiAliasWithSaveLayer,
       decoration: BoxDecoration(
         color: Theme.of(context).extension<VergerColors>()?.placeholder,
-        border: Border.all(
-          width: 2,
-          color: Theme.of(context).colorScheme.onPrimary,
-        ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: AppShadow.sm,
       ),
       foregroundDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.0),
-        border: Border.all(color: Colors.black, width: 2.0),
+        border: AppBorders.full,
       ),
       child: Column(
         children: [
@@ -50,14 +46,8 @@ class OrchardCard extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       border: Border(
-                        top: BorderSide(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          width: 2,
-                        ),
-                        left: BorderSide(
-                          color: Theme.of(context).colorScheme.onPrimary,
-                          width: 2,
-                        ),
+                        top: AppBorders.side,
+                        left: AppBorders.side,
                       ),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(12),
@@ -78,14 +68,7 @@ class OrchardCard extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8),
             width: double.maxFinite,
-            decoration: BoxDecoration(
-              border: Border(
-                top: BorderSide(
-                  color: Theme.of(context).colorScheme.onPrimary,
-                  width: 2,
-                ),
-              ),
-            ),
+            decoration: BoxDecoration(border: Border(top: AppBorders.side)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
