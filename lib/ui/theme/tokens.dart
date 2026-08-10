@@ -57,6 +57,7 @@ class TextStyles {
   );
   static const TextStyle placeholder = TextStyle(
     fontSize: 12,
+    fontWeight: FontWeight.w600,
     color: Color(0xFF6A7B76),
   );
 }
