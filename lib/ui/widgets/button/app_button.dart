@@ -5,13 +5,14 @@ enum AppButtonVariant { primary, secondary }
 
 enum AppButtonSize { sm, md, lg }
 
-class AppButton extends StatelessWidget {
+// 1. Changed to StatefulWidget to keep track of the pressed state
+class AppButton extends StatefulWidget {
   final String label;
   final IconData? icon;
   final AppButtonVariant variant;
   final AppButtonSize size;
   final VoidCallback onTap;
-  final bool isExpanded; // 1. Added the property
+  final bool isExpanded;
 
   const AppButton({
     super.key,
@@ -20,38 +21,56 @@ class AppButton extends StatelessWidget {
     required this.variant,
     required this.size,
     required this.onTap,
-    this.isExpanded =
-        false, // 2. Default to false so it doesn't break existing buttons
+    this.isExpanded = false,
   });
 
   @override
-  Widget build(BuildContext context) {
-    final iconsSize = size == AppButtonSize.lg ? 32.0 : 24.0;
+  State<AppButton> createState() => _AppButtonState();
+}
 
-    final bgColor = variant == AppButtonVariant.primary
+class _AppButtonState extends State<AppButton> {
+  // 2. Track whether the button is currently being held down
+  bool _isPressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    // Note: Since this is now a StatefulWidget, we access properties using 'widget.'
+    final iconsSize = widget.size == AppButtonSize.lg ? 32.0 : 24.0;
+
+    final bgColor = widget.variant == AppButtonVariant.primary
         ? Theme.of(context).colorScheme.primary
         : Theme.of(context).colorScheme.secondary;
 
-    final shadow = size == AppButtonSize.lg ? AppShadow.md : AppShadow.xs;
+    final shadow = widget.size == AppButtonSize.lg
+        ? AppShadow.md
+        : AppShadow.xs;
 
-    final radius = switch (size) {
+    final radius = switch (widget.size) {
       AppButtonSize.sm => 8.0,
       AppButtonSize.md => 12.0,
       AppButtonSize.lg => 16.0,
     };
 
-    final padding = switch (size) {
+    final padding = switch (widget.size) {
       AppButtonSize.sm => 4.0,
       AppButtonSize.md => 8.0,
       AppButtonSize.lg => 12.0,
     };
 
+    final shadowDx = shadow.isNotEmpty ? shadow.first.offset.dx : 0.0;
+    final shadowDy = shadow.isNotEmpty ? shadow.first.offset.dy : 0.0;
+
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      width: isExpanded
-          ? double.infinity
-          : null, // 3. Force full width if expanded
+      duration: const Duration(milliseconds: 100),
+      width: widget.isExpanded ? double.infinity : null,
       margin: const EdgeInsets.symmetric(horizontal: 2.0, vertical: 0),
+
+      transform: Matrix4.translationValues(
+        _isPressed ? shadowDx : 0.0,
+        _isPressed ? shadowDy : 0.0,
+        0.0,
+      ),
+
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(radius),
@@ -59,30 +78,37 @@ class AppButton extends StatelessWidget {
           color: Theme.of(context).colorScheme.onPrimary,
           width: 2.0,
         ),
-        boxShadow: shadow,
+        boxShadow: _isPressed ? [] : shadow,
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: onTap,
+          onTap: widget.onTap,
+          onHighlightChanged: (isHighlighted) {
+            setState(() {
+              _isPressed = isHighlighted;
+            });
+          },
+
           borderRadius: BorderRadius.circular(radius),
           child: Padding(
             padding: EdgeInsets.all(padding),
             child: Row(
-              // 4. Adjust the Row to center its contents when expanded
-              mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
+              mainAxisSize: widget.isExpanded
+                  ? MainAxisSize.max
+                  : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                if (icon != null)
+                if (widget.icon != null)
                   Padding(
                     padding: const EdgeInsets.only(right: 8.0),
                     child: Icon(
-                      icon,
+                      widget.icon,
                       color: Theme.of(context).colorScheme.onPrimary,
                       size: iconsSize,
                     ),
                   ),
-                Text(label, style: TextStyles.button),
+                Text(widget.label, style: TextStyles.button),
               ],
             ),
           ),

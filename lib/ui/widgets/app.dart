@@ -4,6 +4,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:verger/ui/theme/theme.dart';
 import 'package:verger/ui/theme/tokens.dart';
 import 'package:verger/ui/widgets/button/app_button.dart';
+import 'package:verger/ui/widgets/inputs/app_text_form_field.dart';
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -120,6 +121,10 @@ class MainApp extends StatelessWidget {
                   Text("H4 text", style: TextStyles.h4),
                   Text("Buton text", style: TextStyles.button),
                   Text("Body text", style: TextStyles.body),
+                  AppTextFormField(
+                    label: "Text form field",
+                    placeholder: "a text form field",
+                  ),
                 ],
               ),
             ),
