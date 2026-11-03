@@ -1,9 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:verger/ui/theme/tokens.dart';
+import 'package:verger/ui/widgets/navigation/navigation_button.dart';
+
+export 'package:verger/ui/widgets/navigation/navigation_button.dart'
+    show NavigationItem;
 
 class FloatingNavigationBar extends StatelessWidget {
-  const FloatingNavigationBar({super.key});
+  final List<NavigationItem> items;
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
+  const FloatingNavigationBar({
+    super.key,
+    required this.items,
+    required this.currentIndex,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +35,12 @@ class FloatingNavigationBar extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 32,
           children: [
-            PhosphorIcon(PhosphorIconsFill.farm, size: 32),
-            PhosphorIcon(PhosphorIconsBold.farm, size: 32),
-            PhosphorIcon(PhosphorIconsBold.farm, size: 32),
-            PhosphorIcon(PhosphorIconsBold.farm, size: 32),
+            for (var i = 0; i < items.length; i++)
+              NavigationButton(
+                item: items[i],
+                isSelected: i == currentIndex,
+                onTap: () => onTap(i),
+              ),
           ],
         ),
       ),

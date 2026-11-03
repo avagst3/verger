@@ -1,0 +1,18 @@
+# Verger app configuration, bundled with the app (see lib/core/app_config.dart).
+# Any value can be overridden at build time, e.g.:
+#   flutter run --dart-define=VERGER_API_URL=https://api.example.org
+
+api:
+  # Verger API (verger_back). 10.0.2.2 is the host machine seen from the
+  # Android emulator; use the machine's LAN IP for a physical phone.
+  base_url: http://10.0.2.2:8000
+  # Seconds before a request is considered failed (the app stays offline-first).
+  timeout_seconds: 20
+
+sync:
+  # Set to false to use the app fully offline, without the server.
+  enabled: true
+  # Background sync period while the app is open.
+  interval_minutes: 15
+  # Delay after a local change before syncing it.
+  debounce_seconds: 5

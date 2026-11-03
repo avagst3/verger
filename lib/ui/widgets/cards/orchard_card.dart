@@ -1,11 +1,26 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:verger/ui/theme/color_extention.dart';
 import 'package:verger/ui/theme/tokens.dart';
 import 'package:verger/ui/widgets/button/app_button.dart';
 
 class OrchardCard extends StatelessWidget {
-  const OrchardCard({super.key});
+  final String title;
+  final String location;
+  final int treeCount;
+  final String? imagePath;
+  final VoidCallback? onOpen;
+
+  const OrchardCard({
+    super.key,
+    this.title = "Verger n°1",
+    this.location = "Localisation non définie",
+    this.treeCount = 0,
+    this.imagePath,
+    this.onOpen,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,16 +43,19 @@ class OrchardCard extends StatelessWidget {
             child: Stack(
               children: [
                 Container(
+                  width: double.infinity,
                   decoration: BoxDecoration(color: Color(0xFFD4D6D0)),
-                  child: Center(
-                    child: PhosphorIcon(
-                      PhosphorIconsBold.image,
-                      size: 48,
-                      color: Theme.of(
-                        context,
-                      ).extension<VergerColors>()?.onPlaceholder,
-                    ),
-                  ),
+                  child: imagePath != null
+                      ? Image.file(File(imagePath!), fit: BoxFit.cover)
+                      : Center(
+                          child: PhosphorIcon(
+                            PhosphorIconsBold.image,
+                            size: 48,
+                            color: Theme.of(
+                              context,
+                            ).extension<VergerColors>()?.onPlaceholder,
+                          ),
+                        ),
                 ),
                 Positioned(
                   bottom: 0,
@@ -57,7 +75,7 @@ class OrchardCard extends StatelessWidget {
                       ).extension<VergerColors>()?.placeholder,
                     ),
                     child: Text(
-                      "xx arbres",
+                      "$treeCount arbres",
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -72,7 +90,7 @@ class OrchardCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Verger n°1", style: TextStyles.h3),
+                Text(title, style: TextStyles.h3),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
@@ -85,7 +103,7 @@ class OrchardCard extends StatelessWidget {
                           PhosphorIcon(PhosphorIconsFill.mapPin),
                           Flexible(
                             child: Text(
-                              "Localisation du verger aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                              location,
                               style: TextStyles.body,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -98,7 +116,7 @@ class OrchardCard extends StatelessWidget {
                       label: "Ouvrir",
                       variant: AppButtonVariant.primary,
                       size: AppButtonSize.md,
-                      onTap: () {},
+                      onTap: onOpen,
                     ),
                   ],
                 ),

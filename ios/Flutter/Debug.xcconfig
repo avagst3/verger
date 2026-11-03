@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+// Google Sign-In settings, kept out of git (see Google.xcconfig.example)
+#include? "Google.xcconfig"

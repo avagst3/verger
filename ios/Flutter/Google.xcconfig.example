@@ -1,0 +1,7 @@
+// Google Sign-In on iOS. Copy to `Google.xcconfig` (ignored by git).
+// Debug.xcconfig and Release.xcconfig include it when it exists.
+//
+// Reversed iOS OAuth client id: "000-yyy.apps.googleusercontent.com"
+// becomes "com.googleusercontent.apps.000-yyy". Registered as a URL scheme
+// in Info.plist so Google can return to the app after sign-in.
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.000000000000-yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy

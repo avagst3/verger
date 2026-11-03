@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:verger/ui/theme/tokens.dart';
 import 'package:verger/ui/widgets/button/app_button.dart';
 

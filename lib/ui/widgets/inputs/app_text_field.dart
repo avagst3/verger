@@ -4,7 +4,19 @@ import 'package:verger/ui/theme/tokens.dart';
 
 class AppTextField extends StatefulWidget {
   final String placeholder;
-  const AppTextField({super.key, required this.placeholder});
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final TextInputAction? textInputAction;
+
+  const AppTextField({
+    super.key,
+    required this.placeholder,
+    this.controller,
+    this.onChanged,
+    this.onSubmitted,
+    this.textInputAction,
+  });
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -66,6 +78,10 @@ class _AppTextFieldState extends State<AppTextField> {
       child: TextField(
         focusNode: _focusNode,
         style: TextStyles.body,
+        controller: widget.controller,
+        onChanged: widget.onChanged,
+        onSubmitted: widget.onSubmitted,
+        textInputAction: widget.textInputAction,
         onTapOutside: (event) {
           _focusNode.unfocus();
         },

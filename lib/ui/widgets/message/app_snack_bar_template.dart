@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:verger/ui/theme/tokens.dart';
 
 // 1. Changed from a StatelessWidget to a helper function that returns a SnackBar
@@ -30,7 +30,7 @@ SnackBar createAppSnackBar({
                   spacing: 16,
                   children: [
                     PhosphorIcon(icon),
-                    Text(message, style: TextStyles.body),
+                    Expanded(child: Text(message, style: TextStyles.body)),
                   ],
                 ),
               ),

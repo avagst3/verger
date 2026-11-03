@@ -41,7 +41,7 @@ class TextStyles {
     color: Color(0xFF0A150F),
   );
   static const TextStyle h2 = TextStyle(
-    fontSize: 24,
+    fontSize: 20,
     fontFamily: 'Rubik mono one',
     color: Color(0xFF0A150F),
   );
