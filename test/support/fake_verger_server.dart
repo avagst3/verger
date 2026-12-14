@@ -195,7 +195,24 @@ class FakeVergerServer {
     if (path == '/sync/pull') {
       return _pull(userId, int.parse(request.url.queryParameters['cursor']!));
     }
-    if (path == '/account') return _json(200, _account(userId));
+    if (path == '/account') {
+      if (request.method == 'GET') return _json(200, _account(userId));
+      if (request.method == 'DELETE') {
+        users.remove(userId);
+        return http.Response('', 204);
+      }
+    }
+    if (path == '/account/password' && request.method == 'PUT') {
+      final body = _body(request);
+      final user = users[userId];
+      if (user == null) throw const _Error(404, 'not_found');
+      if (user['password']!.isNotEmpty &&
+          user['password'] != body['currentPassword']) {
+        throw const _Error(401, 'invalid_credentials');
+      }
+      user['password'] = body['newPassword'] as String;
+      return http.Response('', 204);
+    }
     if (path == '/account/google') return _linkGoogle(userId, _body(request));
     if (path == '/images/missing') {
       final ids = _body(request)['ids'] as List<dynamic>;

@@ -9,6 +9,7 @@ import 'package:verger/core/image_storage.dart';
 import 'package:verger/data/api/token_store.dart';
 import 'package:verger/data/api/verger_api.dart';
 import 'package:verger/data/db/app_database.dart';
+import 'package:verger/data/migration/legacy_migration_service.dart';
 import 'package:verger/data/repositories/auth_repository.dart';
 import 'package:verger/data/repositories/fruit_repository.dart';
 import 'package:verger/data/repositories/note_repository.dart';
@@ -18,6 +19,7 @@ import 'package:verger/data/repositories/tree_repository.dart';
 import 'package:verger/data/seed/mock_seed.dart';
 import 'package:verger/data/sync/sync_service.dart';
 import 'package:verger/data/sync/sync_store.dart';
+import 'package:verger/data/update/app_update_service.dart';
 import 'package:verger/state/auth/auth_cubit.dart';
 import 'package:verger/state/sync/sync_cubit.dart';
 import 'package:verger/ui/routes.dart';
@@ -70,6 +72,11 @@ void main() async {
         RepositoryProvider(create: (_) => NoteRepository(db)),
         RepositoryProvider(create: (_) => TreeRepository(db)),
         RepositoryProvider(create: (_) => ImageStorage()),
+        RepositoryProvider(create: (_) => LegacyMigrationService(db)),
+        if (config.updatesEnabled && (config.githubRepo?.isNotEmpty ?? false))
+          RepositoryProvider(
+            create: (_) => AppUpdateService(githubRepo: config.githubRepo!),
+          ),
       ],
       child: MultiBlocProvider(
         providers: [

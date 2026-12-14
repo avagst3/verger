@@ -162,6 +162,58 @@ class VergerApi {
         ),
       );
 
+  Future<RemoteAccount> updateAccount({String? username, String? email}) async =>
+      RemoteAccount.fromJson(
+        await _authedJson(
+          'PATCH',
+          '/account',
+          json: {
+            'username': ?username,
+            'email': ?email,
+          },
+        ),
+      );
+
+  Future<void> changePassword(
+    String currentPassword,
+    String newPassword,
+  ) async {
+    final response = await _authed(
+      'PUT',
+      '/account/password',
+      json: {
+        'currentPassword': currentPassword,
+        'newPassword': newPassword,
+      },
+    );
+    _ensureOk(response);
+  }
+
+  Future<void> deleteAccount() async {
+    final response = await _authed('DELETE', '/account');
+    _ensureOk(response);
+    await tokens.clear();
+  }
+
+  /// Downloads a full ZIP backup (account data + images).
+  Future<Uint8List> downloadBackup() async {
+    final response = await _authed('GET', '/account/backup');
+    _ensureOk(response);
+    return response.bodyBytes;
+  }
+
+  /// Restores user data + images from a ZIP backup created by [downloadBackup].
+  Future<Map<String, dynamic>> restoreBackup(Uint8List zipBytes) async {
+    final response = await _authed(
+      'POST',
+      '/account/backup/restore',
+      bytes: zipBytes,
+      contentType: 'application/zip',
+    );
+    _ensureOk(response);
+    return jsonDecode(response.body) as Map<String, dynamic>;
+  }
+
   Future<Map<String, dynamic>> push(Map<String, dynamic> changes) =>
       _authedJson('POST', '/sync/push', json: changes);
 

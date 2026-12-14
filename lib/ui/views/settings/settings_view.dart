@@ -5,13 +5,17 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:verger/data/db/app_database.dart';
 import 'package:verger/data/exceptions.dart';
+import 'package:verger/data/migration/legacy_migration_service.dart';
 import 'package:verger/data/repositories/auth_repository.dart';
+import 'package:verger/data/update/app_update_service.dart';
 import 'package:verger/state/auth/auth_cubit.dart';
 import 'package:verger/state/sync/sync_cubit.dart';
 import 'package:verger/ui/routes.dart';
 import 'package:verger/ui/theme/tokens.dart';
+import 'package:verger/ui/views/common/app_update_dialog.dart';
 import 'package:verger/ui/views/common/choice_tile.dart';
 import 'package:verger/ui/views/common/info_widgets.dart';
+import 'package:verger/ui/views/common/legacy_migration_dialog.dart';
 import 'package:verger/ui/views/common/page_header.dart';
 import 'package:verger/ui/views/home/home_shell.dart';
 import 'package:verger/ui/views/settings/sync_section.dart';
@@ -131,6 +135,8 @@ class SettingsView extends StatelessWidget {
                   SizedBox(height: 20.h),
                 ],
                 ..._security(context, user),
+                if (context.read<LegacyMigrationService?>() != null)
+                  _LegacyMigrationSection(userId: user.id),
                 const SectionTitle('Informations'),
                 SizedBox(height: 8.h),
                 LinkTile(
@@ -144,6 +150,11 @@ class SettingsView extends StatelessWidget {
                   label: "Conditions générales d'utilisation",
                   onTap: () => context.push(Routes.terms),
                 ),
+                if (context.read<AppUpdateService?>()?.isSupported ??
+                    false) ...[
+                  SizedBox(height: 8.h),
+                  const _UpdateCheckTile(),
+                ],
                 SizedBox(height: 24.h),
                 AppButton(
                   label: 'Se déconnecter',
@@ -164,6 +175,118 @@ class SettingsView extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _LegacyMigrationSection extends StatefulWidget {
+  final String userId;
+
+  const _LegacyMigrationSection({required this.userId});
+
+  @override
+  State<_LegacyMigrationSection> createState() =>
+      _LegacyMigrationSectionState();
+}
+
+class _LegacyMigrationSectionState extends State<_LegacyMigrationSection> {
+  LegacyDbSummary? _summary;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final service = context.read<LegacyMigrationService?>();
+    if (service == null) return;
+    final found = await service.detectLegacyDatabase();
+    if (mounted) setState(() => _summary = found);
+  }
+
+  Future<void> _run() async {
+    final service = context.read<LegacyMigrationService?>();
+    if (service == null) return;
+    final migrated = await showLegacyMigrationFlow(
+      context,
+      service: service,
+      userId: widget.userId,
+      summary: _summary,
+    );
+    if (migrated) await _refresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_summary == null) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SectionTitle('Données'),
+        SizedBox(height: 8.h),
+        LinkTile(
+          icon: PhosphorIconsBold.database,
+          label: "Migrer l'ancienne base de données",
+          onTap: _run,
+        ),
+        SizedBox(height: 20.h),
+      ],
+    );
+  }
+}
+
+class _UpdateCheckTile extends StatefulWidget {
+  const _UpdateCheckTile();
+
+  @override
+  State<_UpdateCheckTile> createState() => _UpdateCheckTileState();
+}
+
+class _UpdateCheckTileState extends State<_UpdateCheckTile> {
+  bool _checking = false;
+
+  Future<void> _check() async {
+    if (_checking) return;
+    final service = context.read<AppUpdateService?>();
+    if (service == null) return;
+    setState(() => _checking = true);
+    try {
+      final release = await service.checkForUpdate(throwOnError: true);
+      if (!mounted) return;
+      if (release != null) {
+        await showAppUpdateDialog(context, service: service, release: release);
+      } else {
+        final current = await service.currentVersion();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            AppSnackBar.info(
+              'Application à jour${current == null ? '' : ' (v${current.name})'}',
+              context,
+            ),
+          );
+      }
+    } on AppException catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(AppSnackBar.error(e.message, context));
+      }
+    } finally {
+      if (mounted) setState(() => _checking = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return LinkTile(
+      icon: PhosphorIconsBold.arrowCircleUp,
+      label: _checking
+          ? 'Recherche de mise à jour…'
+          : 'Vérifier les mises à jour',
+      onTap: _check,
     );
   }
 }

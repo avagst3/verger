@@ -5,7 +5,7 @@
 api:
   # Verger API (verger_back). 10.0.2.2 is the host machine seen from the
   # Android emulator; use the machine's LAN IP for a physical phone.
-  base_url: http://10.0.2.2:8000
+  base_url: https://api-verger.croustylab.org
   # Seconds before a request is considered failed (the app stays offline-first).
   timeout_seconds: 20
 
@@ -16,3 +16,9 @@ sync:
   interval_minutes: 15
   # Delay after a local change before syncing it.
   debounce_seconds: 5
+
+updates:
+  # Set to false to disable GitHub Releases update checks.
+  enabled: true
+  # GitHub repository ("owner/repo") serving release APKs.
+  github_repo: croustycrabe/verger

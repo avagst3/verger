@@ -132,8 +132,8 @@ class AuthRepository {
   }
 
   /// Only for password accounts: checks [current] before replacing it.
-  /// The server has no route to change it: the server password stays the
-  /// previous one (the session keeps working).
+  /// Also updates the server password when a server session is active
+  /// (best effort offline: network failures keep the local change).
   Future<void> changePassword(
     String userId,
     String current,
@@ -149,6 +149,18 @@ class AuthRepository {
     }
     if (!await _checkPassword(user, current)) {
       throw const ValidationException('Mot de passe actuel incorrect');
+    }
+    final api = _api;
+    if (api != null && await api.hasSession) {
+      try {
+        await api.changePassword(current, newPassword);
+      } on NetworkException {
+        // Offline-first: keep working locally even if the server is unreachable.
+      } on SessionExpiredException {
+        // Session expired: local change still proceeds.
+      } on ApiException catch (e) {
+        throw ValidationException(e.message);
+      }
     }
     final hashed = await _hasher.hash(newPassword);
     await _db.usersDao.updatePassword(userId, hashed.hash, hashed.salt);

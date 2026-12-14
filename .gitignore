@@ -47,3 +47,14 @@ app.*.map.json
 # Google Sign-In credentials (copy the .example files next to them)
 /config/google.json
 /ios/Flutter/Google.xcconfig
+
+# Android release signing secrets
+/android/key.properties
+*.jks
+*.keystore
+
+# Rust backend build artifacts, local env, and data
+/backend/target/
+/backend/.env
+/backend/data/
+/backend/backups/

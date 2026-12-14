@@ -1,0 +1,43 @@
+services:
+  # Optional bundled PostgreSQL database.
+  # Start with:  docker compose --profile db up -d --build
+  # Omit `--profile db` when using an external PostgreSQL via DATABASE_URL.
+  db:
+    image: postgres:16-alpine
+    container_name: verger-db
+    profiles: ["db"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-verger}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-verger}
+      POSTGRES_DB: ${POSTGRES_DB:-verger}
+    volumes:
+      - verger_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-verger} -d $${POSTGRES_DB:-verger}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: verger-api
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      BIND_ADDR: 0.0.0.0:8000
+      DATABASE_URL: ${DATABASE_URL:-postgres://verger:verger@db:5432/verger}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-key-at-least-32-chars}
+      ACCESS_TOKEN_TTL_SECS: ${ACCESS_TOKEN_TTL_SECS:-3600}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-30}
+      IMAGES_DIR: /data/images
+      MAX_IMAGE_BYTES: ${MAX_IMAGE_BYTES:-20971520}
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS:-}
+      RUST_LOG: ${RUST_LOG:-verger_back=info,tower_http=info}
+    volumes:
+      - verger_images:/data/images
+
+volumes:
+  verger_pgdata:
+  verger_images:
